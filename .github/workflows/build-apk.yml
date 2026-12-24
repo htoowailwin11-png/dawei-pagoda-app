@@ -18,19 +18,28 @@ jobs:
           node-version: '20'
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          api-level: 34
+          build-tools: '34.0.0'
 
       - name: Initialize Capacitor Android
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Dawei Pagoda Guide" "mm.tanintharyi.pagodaguide" --web-dir=www
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "mm.tanintharyi.pagodaguide",
+            "appName": "Dawei Pagoda Guide",
+            "webDir": "www"
+          }
+          EOF
           npx cap add android
           npx cap sync android
 
